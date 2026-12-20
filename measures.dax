@@ -1,0 +1,30 @@
+-- Create these measures in Power BI after importing the cleaned Orders table.
+Net Sales =
+CALCULATE(SUM(Orders[net_sales]), Orders[order_status] <> "Cancelled")
+
+Total Profit =
+CALCULATE(SUM(Orders[profit]), Orders[order_status] <> "Cancelled")
+
+Profit Margin % =
+DIVIDE([Total Profit], [Net Sales])
+
+Order Count =
+CALCULATE(DISTINCTCOUNT(Orders[order_id]), Orders[order_status] <> "Cancelled")
+
+Average Order Value =
+DIVIDE([Net Sales], [Order Count])
+
+Units Sold =
+CALCULATE(SUM(Orders[quantity]), Orders[order_status] <> "Cancelled")
+
+Returned Orders =
+CALCULATE(DISTINCTCOUNT(Orders[order_id]), Orders[order_status] = "Returned")
+
+Return Rate % =
+DIVIDE([Returned Orders], DISTINCTCOUNT(Orders[order_id]))
+
+Previous Month Sales =
+CALCULATE([Net Sales], DATEADD('Date'[Date], -1, MONTH))
+
+MoM Sales Growth % =
+DIVIDE([Net Sales] - [Previous Month Sales], [Previous Month Sales])
